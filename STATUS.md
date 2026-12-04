@@ -3,7 +3,9 @@
 The short, current state every session needs. Read it at the start of every session. When any of
 it changes, change it here at once (one line, with the UTC time), before you go on.
 
-Last updated: 2026-11-05 21:55 UTC.
+Last updated: 2026-12-05 UTC.
+
+- 2026-12-05 (landing and showcase session, hotfix mode by Sahand): domains split: the landing (landing/, not a git repo yet, container geomind-landing) on geomind.team; the app on app.geomind.team; API unchanged. Backend 1.1.137 LIVE (migration 0016: projects.showcase, users.llm_provider/llm_model/llm_secret, read-only guest user 00000000-0000-4000-8000-000000000001; POST /identity/authn/guest and /signup; GET/PUT/DELETE /identity/me/llm, POST /identity/me/llm/models; showcase projects readable by anyone, writes only by owner/admin; guest writes 403 sign_in_required). Frontend 1.1.151 LIVE (visitors browse as guest, sign up, Account > Your model). GeoMind provides NO model key any more: every run uses the sender's own provider/model/key (OpenRouter, OpenAI, Anthropic, Google, DeepSeek, Mistral, Groq, xAI); OPENROUTER_API_KEY commented out in backend/.env; sending without a model answers 409 llm_key_missing. Sahand: projects cleaned: 13 showcase projects kept and renamed, 146 deleted (backup ~/geomind-backups/geomind-before-cleanup-20261204T202822Z.dump); the 4 waiting runs cancelled. Backend now pins dependency versions (backend/constraints.txt): a fresh build took fastapi 0.165, which failed every request (two short outages on 2026-12-04 ~21:20 Trondheim, rolled back). frontend/src/shared/api/schema.d.ts is stale against backend/openapi.json: new paths go in pending.ts until a development round regenerates it.
 
 - 21:55 UTC (Sahand): wind-down. Only the best-runs memory seed (python m3) + its import and GEOMIND_MEMORY on remain; every other hotfix thread finishes its task in hand and stops. Coordinator-V idle-check cron stopped.
 
