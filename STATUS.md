@@ -5,6 +5,8 @@ it changes, change it here at once (one line, with the UTC time), before you go 
 
 Last updated: 2026-12-05 UTC.
 
+- 2026-12-05: frontend 1.1.159 LIVE (guest sign in fixed: a refreshed guest token lost its guest mark; projects page shows 'Your projects' and 'Samples' apart). Samples trimmed to 4 by Sahand: full hackathon design with report, six plant families ranked, costing a plant, GEMINI studies (backup ~/geomind-backups/geomind-before-trim4-20261205T010755Z.dump).
+
 - 2026-12-05: landing/ is now a git repo, github.com/geomind-team/landing (main, first commit ffe2f16); deploy with `docker build --secret id=env,src=.env -t geomind-landing:latest . && docker compose up -d --force-recreate` in landing/. Fixed the moving shadow in its last section (class names that collided with the hero's `.ring` and the screenshots' `.frame`).
 
 - 2026-12-05 (landing and showcase session, hotfix): frontend 1.1.157 LIVE (1.1.152 popup asks for the user's model right after sign in; 1.1.154-1.1.157 new icon: a heat exchanger, one hot pipe winding through a box, light and dark versions, versioned icon links against the Cloudflare cache). Backend 1.1.137 LIVE (showcase run streams open for the guest). Showcase trimmed to 6 projects by Sahand (backup ~/geomind-backups/geomind-before-trim6-20261204T232409Z.dump). Landing redeployed (geomind.team): slides that fit one screen, new GEMINI sections (speed measured with bench_year.py on this server, compiler, genetic search, module anatomy), closing section with a district heating drawing around the call.
